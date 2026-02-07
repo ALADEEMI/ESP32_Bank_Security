@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "author": "Ultimate Sentinel",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled",
+      "top": 387.14,
+      "left": -9.37,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    { "type": "wokwi-membrane-keypad", "id": "keypad", "top": -280.4, "left": 303.2, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo", "top": 190, "left": 182.4, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": -103.2, "left": 155.4, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led_green",
+      "top": 25.2,
+      "left": -332.2,
+      "attrs": { "color": "green", "label": "ACCESS OPEN" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_red",
+      "top": 25.2,
+      "left": -274.6,
+      "attrs": { "color": "red", "label": "LOCKED" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_blue",
+      "top": 25.2,
+      "left": -217,
+      "attrs": { "color": "blue", "label": "SILENT ALARM" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_orange",
+      "top": 25.2,
+      "left": -169,
+      "attrs": { "color": "orange", "label": "SNIPER TRAP", "flip": "" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_purple",
+      "top": 25.2,
+      "left": -121,
+      "attrs": { "color": "purple", "label": "GAS TRAP" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "oled:SDA", "esp:21", "green", [ "v-48", "h76.87", "v-211.2" ] ],
+    [ "oled:SCL", "esp:22", "green", [ "v-67.2", "h105.9", "v-220.8" ] ],
+    [ "oled:VCC", "esp:5V", "red", [ "v-172.8", "h-33.64" ] ],
+    [ "oled:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "keypad:R1", "esp:19", "green", [ "v0" ] ],
+    [ "keypad:R2", "esp:18", "green", [ "v0" ] ],
+    [ "keypad:R3", "esp:5", "green", [ "v0" ] ],
+    [ "keypad:R4", "esp:17", "green", [ "v0" ] ],
+    [ "keypad:C1", "esp:16", "green", [ "v0" ] ],
+    [ "keypad:C2", "esp:4", "green", [ "v0" ] ],
+    [ "keypad:C3", "esp:0", "green", [ "v0" ] ],
+    [ "keypad:C4", "esp:2", "green", [ "v0" ] ],
+    [ "servo:PWM", "esp:13", "green", [ "v9.8", "h-220.8", "v-163.2" ] ],
+    [ "servo:V+", "esp:5V", "red", [ "v9.7", "h-211.2", "v-115.2" ] ],
+    [ "servo:GND", "esp:GND.1", "black", [ "h-249.6", "v-144" ] ],
+    [ "buzzer:2", "esp:15", "red", [ "v0" ] ],
+    [ "buzzer:1", "esp:GND.1", "black", [ "h-211.2", "v172.8" ] ],
+    [ "led_green:A", "esp:12", "green", [ "v0" ] ],
+    [ "led_green:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "led_red:A", "esp:14", "red", [ "v0" ] ],
+    [ "led_red:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "led_blue:A", "esp:27", "blue", [ "v0" ] ],
+    [ "led_blue:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "led_orange:A", "esp:26", "orange", [ "v0" ] ],
+    [ "led_orange:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "led_purple:A", "esp:25", "purple", [ "v0" ] ],
+    [ "led_purple:C", "esp:GND.1", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
